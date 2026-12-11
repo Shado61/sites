@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PushStart Service — Легковой автосервис, Алматы</title>
+<meta name="description" content="PushStart Service: Легковой автосервис, Замена масла, Ремонт ходовой части автомобиля, Ремонт бензиновых двигателей. улица Орджоникидзе, 158/22, Алматы.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf7;--fg:#141414;--mu:#6b6b66;--ac:#1f4d3a;--ln:#e4e3dd;--r:6px;--acfg:#fff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo{font-family:'Inter',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15;font-weight:600}
+a{color:inherit}img{display:block;max-width:100%}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-size:18px;text-decoration:none}nav{display:flex;gap:28px;font-size:14px}nav a{text-decoration:none;color:var(--mu)}nav a:hover{color:var(--fg)}
+.tel{font-weight:600;text-decoration:none;white-space:nowrap}
+.btn{display:inline-block;background:var(--ac);color:var(--acfg);padding:12px 22px;border-radius:var(--r);text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--ac)}
+.btn.o{background:transparent;color:var(--fg);border-color:var(--ln)}.btn:hover{opacity:.9}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+section{padding:88px 0;border-bottom:1px solid var(--ln)}
+.k{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:14px}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
+.hero{padding:72px 0}.hero h1{font-size:clamp(36px,6vw,64px);margin:8px 0 20px}
+.hero p.l{font-size:18px;color:var(--mu);max-width:560px;margin-bottom:28px}
+.hg{display:grid;gap:48px;align-items:center}@media(min-width:900px){.hg{grid-template-columns:1.1fr 1fr}}
+.hero .ph{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:min(var(--r),14px);background:var(--ln)}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-top:56px;padding-top:32px;border-top:1px solid var(--ln)}
+.stats b{display:block;font-size:30px;font-family:'Inter',sans-serif;font-weight:600}.stats span{font-size:14px;color:var(--mu)}
+.tags{display:flex;flex-wrap:wrap;gap:10px}.tags li{list-style:none;border:1px solid var(--ln);padding:8px 16px;border-radius:var(--r);font-size:15px}
+.pg{display:grid;gap:40px 64px}@media(min-width:800px){.pg{grid-template-columns:1fr 1fr}}
+.pg h3{font-size:18px;padding-bottom:12px;border-bottom:1px solid var(--fg);margin-bottom:4px}
+.row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);align-items:baseline}.row span:first-child{flex:1}.row b{white-space:nowrap;font-weight:600}
+.note{font-size:14px;color:var(--mu);margin-top:24px}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:800px){.gal{grid-template-columns:repeat(4,1fr)}}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:min(var(--r),14px);background:var(--ln)}
+.rv{display:grid;gap:20px}@media(min-width:800px){.rv{grid-template-columns:repeat(2,1fr)}}
+.rv article{border:1px solid var(--ln);border-radius:min(var(--r),14px);padding:28px;display:flex;flex-direction:column;gap:14px}
+.st{color:var(--ac);letter-spacing:2px}.who{font-size:14px;color:var(--mu)}.who b{color:var(--fg);font-weight:600}
+.rep{font-size:14px;color:var(--mu);border-left:2px solid var(--ln);padding-left:14px}
+.cg{display:grid;gap:48px}@media(min-width:800px){.cg{grid-template-columns:1fr 1fr}}
+dl{display:grid;grid-template-columns:140px 1fr;gap:14px 20px}dt{color:var(--mu);font-size:14px}dd{margin:0}
+.hr div{display:flex;justify-content:space-between;max-width:260px}
+footer{padding:40px 0;font-size:13px;color:var(--mu)}
+.mb{display:none}
+@media(max-width:760px){nav,.tel{display:none}section{padding:64px 0}.hero{padding:40px 0}dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:12px}
+.mb{display:flex;position:fixed;bottom:0;left:0;right:0;gap:8px;padding:10px 16px;background:var(--bg);border-top:1px solid var(--ln);z-index:6}.mb .btn{flex:1;text-align:center}body{padding-bottom:72px}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#">PushStart Service</a>
+<nav><a href="#services">Услуги</a><a href="#photos">Фото</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<a class="tel" href="tel:+77029062237">+7 702 906-22-37</a></div></header>
+<main>
+<section class="hero"><div class="w"><div class="hg"><div>
+<p class="k">Легковой автосервис · Алматы</p>
+<h1>PushStart Service</h1>
+<p class="l">Легковой автосервис, Замена масла, Ремонт ходовой части автомобиля, Ремонт бензиновых двигателей, Компьютерная диагностика автомобилей. улица Орджоникидзе, 158/22.</p>
+<div class="acts"><a class="btn" href="tel:+77029062237">Позвонить</a><a class="btn o" href="https://2gis.kz/almaty/directions/points/%7C76.964765%2C43.32227%3B70000001035168787" target="_blank" rel="noopener">Маршрут</a></div>
+</div><img class="ph" src="https://i6.photo.2gis.com/photo-gallery/1606d448-ff47-413a-a561-c83149d85178_1920x.jpg" alt="PushStart Service" ></div>
+<div class="stats"><div><b>4.9</b><span>рейтинг в 2ГИС</span></div><div><b>175</b><span>отзывов в 2ГИС</span></div><div><b>выходной</b><span>Пн</span></div></div>
+</div></section>
+<section id="services"><div class="w"><p class="k">Услуги</p><h2>Чем занимаемся</h2><ul class="tags"><li>Легковой автосервис</li><li>Замена масла</li><li>Ремонт ходовой части автомобиля</li><li>Ремонт бензиновых двигателей</li><li>Компьютерная диагностика автомобилей</li></ul></div></section>
+
+<section id="photos"><div class="w"><p class="k">Фото</p><h2>Как у нас</h2><div class="gal"><img src="https://i6.photo.2gis.com/photo-gallery/234c41c0-f46c-4f6c-8254-8132667c4a12_1920x.jpg" alt="Фото PushStart Service" loading="lazy"><img src="https://i5.photo.2gis.com/photo-gallery/bfbe572b-39c6-48ab-bb89-c745809156b2_1920x.jpg" alt="Фото PushStart Service" loading="lazy"><img src="https://i0.photo.2gis.com/photo-gallery/eaea71a5-a2e9-45ed-bd51-c431330c9e99_1920x.jpg" alt="Фото PushStart Service" loading="lazy"><img src="https://i9.photo.2gis.com/photo-gallery/54bc50fc-49f1-41ca-8484-e7330307f13a_1920x.jpg" alt="Фото PushStart Service" loading="lazy"><img src="https://i6.photo.2gis.com/photo-gallery/29e7251a-21a3-446e-9712-b06b3adf5c6d_1920x.jpg" alt="Фото PushStart Service" loading="lazy"><img src="https://i0.photo.2gis.com/photo-gallery/9a5fd0a9-9181-4a36-8f0d-534ff7ab8cf2_1920x.jpg" alt="Фото PushStart Service" loading="lazy"><img src="https://i3.photo.2gis.com/photo-gallery/1903ab71-10e1-4578-803f-17847037bbb3_1920x.jpg" alt="Фото PushStart Service" loading="lazy"></div><p class="note"><a href="https://2gis.kz/almaty/firm/70000001035168787/tab/photos" target="_blank" rel="noopener">Все фото в 2ГИС</a></p></div></section>
+<section id="reviews"><div class="w"><p class="k">Отзывы</p><h2>4.9 из 5 — что пишут клиенты</h2><div class="rv"><article><div class="st" aria-label="5 из 5">★★★★★</div><p>Первые ребята, которые не отмахнулись и не сказали выкинуть движок, а решили разобраться в проблеме.<br>Кратко, почему рекомендую:<br>1) Фронтмэн (Расул) - мастер своего дела и больше чем админ, не просто выставляет счет, а сам участвует в разборе полетов и утверждает план работ.<br>2) Все прозрачно и понятно по …</p><p class="who"><b>Centr</b> · 4 сентября 2025 · 2ГИС</p><p class="rep">Ответ компании: Благодарим вас за добрые слова о нашей работе ❤ Очень приятно 😉</p></article><article><div class="st" aria-label="5 из 5">★★★★★</div><p>Хороший автосервис, остался доволен. Приезжал на диагностику и ремонтом сразу же. Понравилось, что мастера не начинают сразу менять всё подряд, а сначала нормально разбираются в проблеме и объясняют, в чём причина.<br>Отдельно хочу отметить аккуратность механиков. Перед работой салон обязательно на сиденья …</p><p class="who"><b>Клиент</b> · 19 сентября 2026 · 2ГИС</p><p class="rep">Ответ компании: Добрый день, Torero. Благодарим за доверие 💛 Будьте здоровы 🌸</p></article><article><div class="st" aria-label="5 из 5">★★★★★</div><p>Обратился в данный автосервис за помощью ремонта мотора, понравился подход к клиенту, ремонт сделали за пару часов, при снятии и замене каких либо деталей делали видео, фотоотчет чтоб быть постянно быть в курсе. Очень доволен, буду постоянным клиентом🔥🔥🔥 особенно хотелось бы отметить сотрудника Арслана, …</p><p class="who"><b>Adil</b> · 1 октября 2026 · 2ГИС</p><p class="rep">Ответ компании: Добрый день. Спасибо за отзыв!!! Рады сотрудничеству!</p></article><article><div class="st" aria-label="5 из 5">★★★★★</div><p>Аккуратный сервис,вежливый персонал, тщательное диагностики автомобиля, обслуживаюсь уже второй год,для постоянных клиентов приятные скидки, рекомендую</p><p class="who"><b>Клиент</b> · 23 июня 2026 · 2ГИС</p><p class="rep">Ответ компании: HAKIMI, добрый день. Спасибо вам большое, что оценили 🔥 Мы рады, что вам всё понравилось.</p></article></div><p class="note"><a href="https://2gis.kz/almaty/firm/70000001035168787/tab/reviews" target="_blank" rel="noopener">Все отзывы в 2ГИС</a></p></div></section>
+<section id="contacts"><div class="w"><p class="k">Контакты</p><h2>Как нас найти</h2><div class="cg"><dl>
+<dt>Адрес</dt><dd>Алматы, улица Орджоникидзе, 158/22</dd>
+<dt>Телефон</dt><dd><a href="tel:+77029062237">+7 702 906-22-37</a></dd>
+
+<dt>Instagram</dt><dd><a href="https://instagram.com/autoservice_restart" target="_blank" rel="noopener">@autoservice_restart</a></dd>
+<dt>Часы работы</dt><dd class="hr"><div><span>Пн</span><span>выходной</span></div><div><span>Вт–Сб</span><span>09:00–19:00</span></div><div><span>Вс</span><span>выходной</span></div></dd>
+</dl><div class="acts" style="align-content:start"><a class="btn" href="https://2gis.kz/almaty/directions/points/%7C76.964765%2C43.32227%3B70000001035168787" target="_blank" rel="noopener">Построить маршрут</a><a class="btn o" href="https://2gis.kz/almaty/firm/70000001035168787" target="_blank" rel="noopener">Открыть в 2ГИС</a></div></div></div></section>
+</main>
+<footer><div class="w">PushStart Service · Алматы, улица Орджоникидзе, 158/22<br>Демо-концепт сайта. Контакты, цены, фото и отзывы взяты из открытой карточки компании в 2ГИС.</div></footer>
+<div class="mb"><a class="btn o" href="tel:+77029062237">Позвонить</a></div>
+</body></html>

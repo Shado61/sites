@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allur Mailina — автосервис на Майлина, 240а, Алматы</title>
+<meta name="description" content="Автосервис Allur Mailina в Алматы: ТО, ходовая часть, кузовной ремонт, шиномонтаж, детейлинг. Улица Майлина, 240а. Ежедневно 09:00–21:00. Рейтинг 4.9 в 2ГИС.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --text: #151515;
+    --muted: #5c5c58;
+    --line: #e4e3de;
+    --accent: #1f4a44;
+    --accent-hover: #163833;
+    --accent-soft: #eef2f0;
+    --radius: 6px;
+    --wrap: 1120px;
+    --pad: 20px;
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .skip {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    background: var(--text); color: #fff; padding: 10px 14px; border-radius: var(--radius);
+    text-decoration: none;
+  }
+  .skip:focus { top: 12px; }
+
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 10px 20px;
+    border-radius: var(--radius); border: 1px solid var(--accent);
+    font: inherit; font-weight: 500; font-size: 15px; text-decoration: none; white-space: nowrap;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-ghost { background: transparent; color: var(--accent); }
+  .btn-ghost:hover { background: var(--accent-soft); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+
+  /* Header */
+  .header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+  .brand { text-decoration: none; display: flex; flex-direction: column; line-height: 1.2; }
+  .brand b { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+  .brand span { font-size: 12px; color: var(--muted); }
+  .nav { display: none; }
+  .nav a { text-decoration: none; color: var(--muted); font-size: 14px; }
+  .nav a:hover { color: var(--text); }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .header-phone { display: none; text-decoration: none; font-weight: 500; font-size: 15px; white-space: nowrap; }
+  .header-phone:hover { color: var(--accent); }
+  .btn-call { padding: 10px 12px; }
+  .btn-call .label { display: none; }
+  .header .btn { min-height: 40px; font-size: 14px; padding: 8px 14px; }
+
+  @media (min-width: 600px) {
+    .btn-call .label { display: inline; }
+  }
+  @media (min-width: 960px) {
+    .nav { display: flex; gap: 28px; }
+    .header .wrap { height: 68px; }
+    .header-phone { display: inline; }
+    .btn-call { display: none; }
+  }
+
+  /* Sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  .eyebrow { font-size: 13px; font-weight: 500; color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 12px; }
+  .section-head { margin-bottom: 32px; max-width: 640px; }
+  .section-head h2 { font-size: 28px; }
+  .section-head p { margin-top: 12px; color: var(--muted); }
+  @media (min-width: 768px) {
+    section { padding: 96px 0; }
+    .section-head h2 { font-size: 36px; }
+    .section-head { margin-bottom: 48px; }
+  }
+
+  /* Hero */
+  .hero { border-top: 0; padding: 40px 0 56px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero-grid > *, .gallery > *, .contact-grid > *, .price-grid > *, .reviews > * { min-width: 0; }
+  .hero-photo img, .gallery img { height: auto; }
+  .hero h1 { font-size: 34px; max-width: 14ch; }
+  .hero .lead { margin-top: 16px; font-size: 17px; color: var(--muted); max-width: 46ch; }
+  .rating {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
+    margin-top: 24px; font-size: 15px;
+  }
+  .rating .stars { color: var(--accent); letter-spacing: 1px; }
+  .rating strong { font-weight: 600; }
+  .rating .sep { color: var(--line); }
+  .rating a { color: var(--muted); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-photo { margin: 0; }
+  .hero-photo img {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+    border-radius: var(--radius); background: #e9e8e3;
+  }
+  .hero-photo figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+  .facts {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    margin-top: 48px; border-top: 1px solid var(--line);
+  }
+  .fact { padding: 20px 16px 4px 0; }
+  .fact b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .fact span { font-size: 14px; color: var(--muted); }
+
+  @media (min-width: 900px) {
+    .hero { padding: 72px 0 88px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+    .hero h1 { font-size: 52px; }
+    .hero-photo img { aspect-ratio: 5 / 4; }
+    .facts { grid-template-columns: repeat(4, 1fr); margin-top: 72px; }
+    .fact { padding-top: 24px; }
+    .fact b { font-size: 26px; }
+  }
+
+  /* Services */
+  .rubrics { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rubrics li {
+    font-size: 14px; padding: 6px 12px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  }
+  .slogan {
+    margin-top: 32px; padding-left: 16px; border-left: 2px solid var(--accent);
+    font-size: 18px; max-width: 40ch;
+  }
+  .slogan small { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
+
+  /* Prices */
+  .price-grid { display: grid; gap: 40px; }
+  @media (min-width: 860px) { .price-grid { grid-template-columns: 1fr 1fr; gap: 48px 64px; } }
+  .price-group h3 { font-size: 17px; padding-bottom: 12px; border-bottom: 1px solid var(--text); }
+  .price-row {
+    display: flex; align-items: baseline; gap: 8px;
+    padding: 14px 0; border-bottom: 1px solid var(--line);
+  }
+  .price-row .name { flex: 0 1 auto; }
+  .price-row .dots { flex: 1 1 auto; min-width: 16px; border-bottom: 1px dotted #b9b8b2; transform: translateY(-4px); }
+  .price-row .val { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .price-note { margin-top: 32px; font-size: 14px; color: var(--muted); }
+  .price-cta { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Gallery */
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .gallery figure { margin: 0; position: relative; }
+  .gallery img {
+    display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
+    border-radius: var(--radius); background: #e9e8e3;
+  }
+  .gallery .wide { grid-column: span 2; }
+  .gallery .wide img { aspect-ratio: 16 / 10; }
+  .gallery figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+  @media (min-width: 768px) {
+    .gallery { grid-template-columns: repeat(4, 1fr); gap: 24px 16px; align-items: start; }
+    .gallery .wide { grid-column: span 2; }
+  }
+  .gallery-note { margin-top: 24px; font-size: 14px; color: var(--muted); }
+
+  /* Reviews */
+  .reviews { display: grid; gap: 16px; }
+  @media (min-width: 768px) { .reviews { grid-template-columns: 1fr 1fr; gap: 20px; } }
+  @media (min-width: 1080px) { .reviews { grid-template-columns: repeat(3, 1fr); } }
+  .review {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .review header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .review .stars { color: var(--accent); letter-spacing: 1px; font-size: 14px; }
+  .review .src { font-size: 12px; color: var(--muted); }
+  .review blockquote { margin: 0; font-size: 15px; line-height: 1.6; }
+  .review footer { margin-top: auto; font-size: 14px; }
+  .review footer b { font-weight: 600; }
+  .review footer time { color: var(--muted); }
+  .reply {
+    font-size: 14px; color: var(--muted);
+    padding-top: 14px; border-top: 1px solid var(--line);
+  }
+  .reply b { color: var(--text); font-weight: 500; }
+  .reviews-more { margin-top: 32px; }
+
+  /* Contacts */
+  .contact-grid { display: grid; gap: 40px; }
+  @media (min-width: 860px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: 64px; } }
+  .contact-list { border-top: 1px solid var(--line); }
+  .contact-list > div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .contact-list dt { color: var(--muted); font-size: 14px; }
+  .contact-list dd { margin: 0; }
+  .contact-list a { text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .contact-list a:hover { color: var(--accent); text-decoration-color: currentColor; }
+  .map-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; display: flex; flex-direction: column; gap: 20px;
+  }
+  .map-card .addr { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+  .map-card .meta { color: var(--muted); font-size: 15px; }
+  .map-card .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .coords { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* Footer */
+  .footer { border-top: 1px solid var(--line); padding: 32px 0 96px; font-size: 13px; color: var(--muted); }
+  .footer .wrap { display: grid; gap: 8px; }
+  @media (min-width: 960px) { .footer { padding-bottom: 40px; } }
+
+  /* Mobile bottom bar */
+  .mobile-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom));
+    background: var(--bg); border-top: 1px solid var(--line);
+  }
+  @media (min-width: 960px) { .mobile-bar { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Allur Mailina — в начало страницы">
+      <b>Allur Mailina</b>
+      <span>Автосервис · Алматы</span>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#uslugi">Услуги</a>
+      <a href="#ceny">Цены</a>
+      <a href="#foto">Фото</a>
+      <a href="#otzyvy">Отзывы</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href="tel:+77750964845">+7‒775‒096‒48‒45</a>
+      <a class="btn btn-ghost btn-call" href="tel:+77750964845" aria-label="Позвонить: +7 775 096 48 45">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+        <span class="label">Позвонить</span>
+      </a>
+      <a class="btn btn-primary" href="https://wa.me/77717227597?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81." target="_blank" rel="noopener">Записаться</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Автоцентр allur · Турксибский район</p>
+          <h1 id="hero-title">Автосервис Allur на&nbsp;Майлина, 240а</h1>
+          <p class="lead">Легковой автосервис в Алматы: замена масла и техническое обслуживание, ходовая часть, кузовной ремонт, шиномонтаж, детейлинг. Ежедневно 09:00–21:00.</p>
+          <p class="rating">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <strong>4.9</strong>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="https://2gis.kz/almaty/firm/70000001099891584" target="_blank" rel="noopener">464 отзыва в 2ГИС</a>
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/77717227597?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81." target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>
+              Записаться в WhatsApp
+            </a>
+            <a class="btn btn-ghost" href="tel:+77750964845">Позвонить</a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="https://i8.photo.2gis.com/photo-gallery/fd45619b-5ef6-495c-b553-c255c58e0549_1920x.jpg"
+               alt="Сервисная зона: длинный ряд подъёмников с автомобилями в светлом цеху"
+               width="1920" height="1280" fetchpriority="high">
+          <figcaption>Сервисная зона. Фото владельца, 2ГИС</figcaption>
+        </figure>
+      </div>
+
+      <ul class="facts" aria-label="Коротко">
+        <li class="fact"><b>4.9</b><span>подтверждённый рейтинг в 2ГИС</span></li>
+        <li class="fact"><b>3710</b><span>оценок в 2ГИС</span></li>
+        <li class="fact"><b>464</b><span>отзыва в 2ГИС</span></li>
+        <li class="fact"><b>09:00–21:00</b><span>ежедневно</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="uslugi" aria-labelledby="uslugi-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Услуги</p>
+        <h2 id="uslugi-title">Что делают в сервисе</h2>
+        <p>Направления по рубрикам карточки в 2ГИС.</p>
+      </div>
+      <ul class="rubrics">
+        <li>Легковой автосервис</li>
+        <li>Замена масла</li>
+        <li>Ремонт ходовой части автомобиля</li>
+        <li>Ремонт электронных систем авто</li>
+        <li>Обслуживание автомобильных климатических систем</li>
+        <li>Кузовной ремонт</li>
+        <li>Шиномонтаж</li>
+        <li>Хранение шин</li>
+        <li>Шины и диски</li>
+        <li>Детейлинг</li>
+        <li>Запчасти для легковых автомобилей</li>
+        <li>Автохимия</li>
+        <li>Автоаксессуары</li>
+      </ul>
+      <p class="slogan">«Все услуги детейлинга. У нас честные цены и надёжные мастера!»<small>Из карточки компании в 2ГИС</small></p>
+    </div>
+  </section>
+
+  <!-- Prices -->
+  <section id="ceny" aria-labelledby="ceny-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Цены</p>
+        <h2 id="ceny-title">Прайс-лист</h2>
+        <p>Все цены указаны «от» — это начальная стоимость работ.</p>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-group">
+          <h3>Техническое обслуживание</h3>
+          <ul>
+            <li class="price-row"><span class="name">Компьютерная диагностика</span><span class="dots" aria-hidden="true"></span><span class="val">от 10 000 ₸</span></li>
+            <li class="price-row"><span class="name">Замена тормозной жидкости</span><span class="dots" aria-hidden="true"></span><span class="val">от 10 000 ₸</span></li>
+            <li class="price-row"><span class="name">Замена салонного фильтра</span><span class="dots" aria-hidden="true"></span><span class="val">от 2 000 ₸</span></li>
+            <li class="price-row"><span class="name">Замена воздушного фильтра</span><span class="dots" aria-hidden="true"></span><span class="val">от 1 000 ₸</span></li>
+          </ul>
+        </div>
+
+        <div class="price-group">
+          <h3>Ремонт ходовой части</h3>
+          <ul>
+            <li class="price-row"><span class="name">Диагностика ходовой части</span><span class="dots" aria-hidden="true"></span><span class="val">от 5 000 ₸</span></li>
+            <li class="price-row"><span class="name">Замена тормозных колодок</span><span class="dots" aria-hidden="true"></span><span class="val">от 5 000 ₸</span></li>
+            <li class="price-row"><span class="name">Регулировка сход-развала</span><span class="dots" aria-hidden="true"></span><span class="val">от 15 000 ₸</span></li>
+            <li class="price-row"><span class="name">Замена тормозных дисков</span><span class="dots" aria-hidden="true"></span><span class="val">от 25 000 ₸</span></li>
+          </ul>
+        </div>
+
+        <div class="price-group">
+          <h3>Ремонт двигателя</h3>
+          <ul>
+            <li class="price-row"><span class="name">Замена масла</span><span class="dots" aria-hidden="true"></span><span class="val">от 5 000 ₸</span></li>
+          </ul>
+          <h3 style="margin-top:40px">Ремонт автомобильных шин</h3>
+          <ul>
+            <li class="price-row"><span class="name">Шиномонтаж</span><span class="dots" aria-hidden="true"></span><span class="val">от 25 000 ₸</span></li>
+          </ul>
+        </div>
+
+        <div class="price-group">
+          <h3>Кузовной ремонт</h3>
+          <ul>
+            <li class="price-row"><span class="name">Замена фар</span><span class="dots" aria-hidden="true"></span><span class="val">от 24 000 ₸</span></li>
+            <li class="price-row"><span class="name">Замена лобового стекла</span><span class="dots" aria-hidden="true"></span><span class="val">от 81 000 ₸</span></li>
+            <li class="price-row"><span class="name">Локальная покраска автомобиля</span><span class="dots" aria-hidden="true"></span><span class="val">от 90 000 ₸</span></li>
+            <li class="price-row"><span class="name">Ремонт бампера</span><span class="dots" aria-hidden="true"></span><span class="val">от 130 000 ₸</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="price-note">Цены с 2ГИС, обновлено 15 июня 2026; точную стоимость уточняйте.</p>
+      <div class="price-cta">
+        <a class="btn btn-primary" href="https://wa.me/77717227597?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82." target="_blank" rel="noopener">Уточнить стоимость в WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+77750964845">Позвонить</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="foto" aria-labelledby="foto-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Фото</p>
+        <h2 id="foto-title">Цех и клиентская зона</h2>
+        <p>Фото владельца, посетителей и 2ГИС.</p>
+      </div>
+      <div class="gallery">
+        <figure class="wide">
+          <img src="https://i3.photo.2gis.com/photo-gallery/c3362a20-e874-45fa-a236-02661c350ee6_1920x.jpg" alt="Белый кроссовер на подъёмнике в цеху" loading="lazy" width="1920" height="1280">
+          <figcaption>Белый кроссовер на подъёмнике в цеху</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="https://i3.photo.2gis.com/photo-gallery/dc399c4e-5641-47be-a684-854a31d6ee9b_1920x.jpg" alt="Синий кроссовер на подъёмнике, рабочий пост" loading="lazy" width="1920" height="1280">
+          <figcaption>Рабочий пост</figcaption>
+        </figure>
+        <figure>
+          <img src="https://i1.photo.2gis.com/photo-gallery/e842a466-5be5-4671-971f-7691d111bb11_1920x.jpg" alt="Стойка приёма клиентов, сервис-консультанты, табло" loading="lazy" width="1080" height="1440">
+          <figcaption>Стойка приёма клиентов</figcaption>
+        </figure>
+        <figure>
+          <img src="https://i5.photo.2gis.com/photo-gallery/91b17a18-9883-4562-b789-3805d8de646f_1920x.jpg" alt="Вход: вывеска allur и вывеска «Автострахование» на здании" loading="lazy" width="1440" height="1440">
+          <figcaption>Вход</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="https://i5.photo.2gis.com/photo-gallery/d3bed65f-1b12-4ab3-8299-45cd84ddd5b6_1920x.jpg" alt="Зона приёма клиентов со стойками и экранами" loading="lazy" width="1920" height="1280">
+          <figcaption>Зона приёма клиентов</figcaption>
+        </figure>
+
+        <figure>
+          <img src="https://i4.photo.2gis.com/photo-gallery/043e44cd-c079-4869-ba4d-576ff2e1d388_1920x.jpg" alt="Просторный холл с логотипом allur и витринами" loading="lazy" width="1080" height="1440">
+          <figcaption>Холл с витринами</figcaption>
+        </figure>
+        <figure>
+          <img src="https://i7.photo.2gis.com/photo-gallery/a0788a43-72ea-4bc6-9bd4-5c5fcaebb7f2_1920x.jpg" alt="Рабочие места менеджеров в клиентской зоне" loading="lazy" width="1080" height="1440">
+          <figcaption>Клиентская зона</figcaption>
+        </figure>
+        <figure>
+          <img src="https://i1.photo.2gis.com/photo-gallery/e661eb39-b7f8-4669-9c27-1bec856b6561_1920x.jpg" alt="Шоурум с автомобилями и видеоэкранами" loading="lazy" width="1080" height="1440">
+          <figcaption>Шоурум</figcaption>
+        </figure>
+        <figure>
+          <img src="https://i3.photo.2gis.com/photo-gallery/30a9a93d-559a-407e-a029-40d628040752_1920x.jpg" alt="Фасад здания с логотипом KIA и праздничным украшением над входом" loading="lazy" width="1080" height="1440">
+          <figcaption>Фасад здания</figcaption>
+        </figure>
+      </div>
+      <p class="gallery-note"><a href="https://2gis.kz/almaty/firm/70000001099891584" target="_blank" rel="noopener">Все 87 фото и видео в 2ГИС</a></p>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="otzyvy" aria-labelledby="otzyvy-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Отзывы</p>
+        <h2 id="otzyvy-title">4.9 из 5 — 464 отзыва в 2ГИС</h2>
+        <p>Несколько отзывов о сервисе, без изменений. Сокращения отмечены «…».</p>
+      </div>
+
+      <div class="reviews">
+        <article class="review">
+          <header><span class="stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span><span class="src">2ГИС</span></header>
+          <blockquote><p>…Во время поездки по маршруту Астана — Алматы наш автомобиль неожиданно вышел из строя… Несмотря на большую загруженность сервиса и запись до конца июня, сотрудники не остались равнодушными и пошли нам навстречу. … Особую признательность выражаю мастеру по электронным системам Максиму за высокий профессионализм. Он смог быстро определить причину неисправности и устранить ее практически сразу, даже не спуская автомобиль с эвакуатора. …</p></blockquote>
+          <footer><b>Инкар Асыл</b> · <time datetime="2026-06-17">17 июня 2026</time></footer>
+        </article>
+
+        <article class="review">
+          <header><span class="stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span><span class="src">2ГИС</span></header>
+          <blockquote><p>Хочу похвалить гарантийный отдел этого автосалона Kia. На моей Kia K5 внезапно начал глючить и перезагружаться сенсорный экран мультимедиа, а кабель Apple CarPlay постоянно отваливался. Приехал к дилеру, продемонстрировал проблему электрику. Случай сразу признали гарантийным. Так как новой магнитолы не было в наличии, ее заказали напрямую. Как только деталь пришла, мне отзвонились, я приехал и за 1.5 часа мне установили совершенно новый блок мультимедиа. Всё работает идеально, с меня не взяли ни копейки</p></blockquote>
+          <footer><b>a.r.u.k.k.a</b> · <time datetime="2026-06-24">24 июня 2026</time></footer>
+          <p class="reply"><b>Ответ компании:</b> Здравствуйте, a.r.u.k.k.a! Спасибо вам большое за высокую оценку! Успехов вам!</p>
+        </article>
+
+        <article class="review">
+          <header><span class="stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span><span class="src">2ГИС</span></header>
+          <blockquote><p>Отличный автосервис! Всё сделали качественно и аккуратно, мастера знают своё дело. Понравилось хорошее отношение к клиентам: всё объяснили понятно, ответили на вопросы и не навязывали ничего лишнего. Работу выполнили в оговорённые сроки. Осталась довольна обслуживанием, могу смело рекомендовать этот сервис</p></blockquote>
+          <footer><b>_ _</b> · <time datetime="2026-09-19">19 сентября 2026</time></footer>
+          <p class="reply"><b>Ответ компании:</b> Благодарим Вас за высокую оценку и подробный положительный отзыв! Нам очень приятно, что Вы остались довольны качеством выполненных работ, внимательным отношением специалистов и соблюдением оговорённых сроков. …</p>
+        </article>
+
+        <article class="review">
+          <header><span class="stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span><span class="src">2ГИС</span></header>
+          <blockquote><p>…Это профессионал с большой буквы. Тактичность, внимательность, честность, проницательность и техническая грамотность это всё про него. … проходя очередное ТО, приёмщиком где и оказался впервые Тимур, в очередной раз проговорил симптомы и раздражение связанные с ними. Короче говоря, он услышал и нашёл неисправность. Отличная работа. …</p></blockquote>
+          <footer><b>Diplomat GPM</b> · <time datetime="2026-12-04">4 декабря 2026</time></footer>
+        </article>
+
+        <article class="review">
+          <header><span class="stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span><span class="src">2ГИС</span></header>
+          <blockquote><p>…Отдельная благодарность специалисту кузовного отдела (Артёму), который в день моего обращения 07.07.2026 оперативно и с пониманием отнёсся к моему вопросу и помог его решить. Клиентоориентированность на высоком уровне. … Авто: Jetour x70 plus</p></blockquote>
+          <footer><b>~Old Captain</b> · <time datetime="2026-07-13">13 июля 2026</time></footer>
+          <p class="reply"><b>Ответ компании:</b> Здравствуйте, ~Old. Большое спасибо! И, конечно же, ждем вас снова!</p>
+        </article>
+
+        <article class="review">
+          <header><span class="stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span><span class="src">2ГИС</span></header>
+          <blockquote><p>Первый раз приехал на Kia на первое ТО в данный дилерский центр, обслужили в меру быстро, спасибо менеджеру по сервису Эльдару. Он также учел мои пожелания по доп.настройке сигнализации starline на телефон, что было сделано после замены масла. …</p></blockquote>
+          <footer><b>Anteoman Чё то там</b> · <time datetime="2026-08-07">7 августа 2026</time></footer>
+        </article>
+
+        <article class="review">
+          <header><span class="stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span><span class="src">2ГИС</span></header>
+          <blockquote><p>…Я обслуживаюсь в Аллюр авто на Майлина не первый год. Спасибо за слаженную работу ребят сервисного отдела. Особенно хочу отметить внимательное отношение к клиентам Тимура - технического консультанта. …</p></blockquote>
+          <footer><b>Сайрангуль Кулекенова</b> · <time datetime="2026-07-26">26 июля 2026</time></footer>
+        </article>
+
+        <article class="review">
+          <header><span class="stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span><span class="src">2ГИС</span></header>
+          <blockquote><p>Была на сервисе, осталась очень довольна. Сотрудники вежливые и внимательные, на все мои вопросы ответили понятно и подробно. Обслуживание прошло быстро и качественно. Спасибо за отличный сервис, обязательно обращусь снова!</p></blockquote>
+          <footer><b>kasym077</b> · <time datetime="2026-07-29">29 июля 2026</time></footer>
+          <p class="reply"><b>Ответ компании:</b> Добрый день, благодарим вас за высокую оценку, успехов вам !</p>
+        </article>
+      </div>
+
+      <div class="reviews-more">
+        <a class="btn btn-ghost" href="https://2gis.kz/almaty/firm/70000001099891584" target="_blank" rel="noopener">Все отзывы в 2ГИС</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="kontakty" aria-labelledby="kontakty-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Контакты</p>
+        <h2 id="kontakty-title">Как добраться</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="map-card">
+          <p class="addr">Алматы, улица Майлина, 240а</p>
+          <p class="meta">Турксибский район, 050054.<br>Ближайшая остановка — «Писарева», 4 мин, 350 м.</p>
+          <div class="row">
+            <a class="btn btn-primary" href="https://2gis.kz/almaty/directions/points/%7C76.97549%2C43.323715%3B70000001099891584" target="_blank" rel="noopener">Построить маршрут</a>
+            <a class="btn btn-ghost" href="https://2gis.kz/almaty/firm/70000001099891584" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+          </div>
+          <p class="coords">43.323715, 76.97549</p>
+        </div>
+
+        <dl class="contact-list">
+          <div><dt>Телефон</dt><dd><a href="tel:+77750964845">+7‒775‒096‒48‒45</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/77717227597" target="_blank" rel="noopener">+7 771 722 75 97</a></dd></div>
+          <div><dt>Часы работы</dt><dd>Ежедневно 09:00–21:00</dd></div>
+          <div><dt>Адрес</dt><dd>Казахстан, Алматы, Турксибский район, улица Майлина, 240а</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Allur Mailina — автосервис, улица Майлина, 240а, Алматы.</p>
+    <p>Демо-концепт сайта. Контакты, цены, фото и отзывы взяты из открытой карточки компании в 2ГИС (данные на 11 декабря 2026).</p>
+  </div>
+</footer>
+
+<nav class="mobile-bar" aria-label="Быстрая связь">
+  <a class="btn btn-ghost" href="tel:+77750964845">Позвонить</a>
+  <a class="btn btn-primary" href="https://wa.me/77717227597?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81." target="_blank" rel="noopener">Записаться</a>
+</nav>
+
+</body>
+</html>

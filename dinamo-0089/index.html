@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dinamo — Шиномонтаж, Алматы</title>
+<meta name="description" content="Dinamo: Шиномонтаж, Хранение шин. улица Наурызбай батыра, 93/79а, Алматы.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf8;--fg:#222;--mu:#777;--ac:#9f1239;--ln:#ebe7e2;--r:2px;--acfg:#fff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo{font-family:'Lora',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15;font-weight:600}
+a{color:inherit}img{display:block;max-width:100%}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-size:18px;text-decoration:none}nav{display:flex;gap:28px;font-size:14px}nav a{text-decoration:none;color:var(--mu)}nav a:hover{color:var(--fg)}
+.tel{font-weight:600;text-decoration:none;white-space:nowrap}
+.btn{display:inline-block;background:var(--ac);color:var(--acfg);padding:12px 22px;border-radius:var(--r);text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--ac)}
+.btn.o{background:transparent;color:var(--fg);border-color:var(--ln)}.btn:hover{opacity:.9}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+section{padding:88px 0;border-bottom:1px solid var(--ln)}
+.k{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:14px}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
+.hero{padding:72px 0}.hero h1{font-size:clamp(36px,6vw,64px);margin:8px 0 20px}
+.hero p.l{font-size:18px;color:var(--mu);max-width:560px;margin-bottom:28px}
+.hg{display:grid;gap:48px;align-items:center}
+.hero .ph{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:min(var(--r),14px);background:var(--ln)}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-top:56px;padding-top:32px;border-top:1px solid var(--ln)}
+.stats b{display:block;font-size:30px;font-family:'Lora',sans-serif;font-weight:600}.stats span{font-size:14px;color:var(--mu)}
+.tags{display:flex;flex-wrap:wrap;gap:10px}.tags li{list-style:none;border:1px solid var(--ln);padding:8px 16px;border-radius:var(--r);font-size:15px}
+.pg{display:grid;gap:40px 64px}@media(min-width:800px){.pg{grid-template-columns:1fr 1fr}}
+.pg h3{font-size:18px;padding-bottom:12px;border-bottom:1px solid var(--fg);margin-bottom:4px}
+.row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);align-items:baseline}.row span:first-child{flex:1}.row b{white-space:nowrap;font-weight:600}
+.note{font-size:14px;color:var(--mu);margin-top:24px}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:800px){.gal{grid-template-columns:repeat(4,1fr)}}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:min(var(--r),14px);background:var(--ln)}
+.rv{display:grid;gap:20px}@media(min-width:800px){.rv{grid-template-columns:repeat(2,1fr)}}
+.rv article{border:1px solid var(--ln);border-radius:min(var(--r),14px);padding:28px;display:flex;flex-direction:column;gap:14px}
+.st{color:var(--ac);letter-spacing:2px}.who{font-size:14px;color:var(--mu)}.who b{color:var(--fg);font-weight:600}
+.rep{font-size:14px;color:var(--mu);border-left:2px solid var(--ln);padding-left:14px}
+.cg{display:grid;gap:48px}@media(min-width:800px){.cg{grid-template-columns:1fr 1fr}}
+dl{display:grid;grid-template-columns:140px 1fr;gap:14px 20px}dt{color:var(--mu);font-size:14px}dd{margin:0}
+.hr div{display:flex;justify-content:space-between;max-width:260px}
+footer{padding:40px 0;font-size:13px;color:var(--mu)}
+.mb{display:none}
+@media(max-width:760px){nav,.tel{display:none}section{padding:64px 0}.hero{padding:40px 0}dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:12px}
+.mb{display:flex;position:fixed;bottom:0;left:0;right:0;gap:8px;padding:10px 16px;background:var(--bg);border-top:1px solid var(--ln);z-index:6}.mb .btn{flex:1;text-align:center}body{padding-bottom:72px}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#">Dinamo</a>
+<nav><a href="#services">Услуги</a><a href="#photos">Фото</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<a class="tel" href="tel:+77074222807">+7 707 422-28-07</a></div></header>
+<main>
+<section class="hero"><div class="w"><div class="hg"><div>
+<p class="k">Шиномонтаж · Алматы</p>
+<h1>Dinamo</h1>
+<p class="l">Шиномонтаж, Хранение шин. улица Наурызбай батыра, 93/79а.</p>
+<div class="acts"><a class="btn" href="tel:+77074222807">Позвонить</a><a class="btn o" href="https://2gis.kz/almaty/directions/points/%7C76.935834%2C43.247783%3B70000001036070089" target="_blank" rel="noopener">Маршрут</a></div>
+</div></div>
+<div class="stats"><div><b>4.7</b><span>рейтинг в 2ГИС</span></div><div><b>123</b><span>отзыва в 2ГИС</span></div><div><b>круглосуточно</b><span>Ежедневно</span></div></div>
+</div></section>
+<section id="services"><div class="w"><p class="k">Услуги</p><h2>Чем занимаемся</h2><ul class="tags"><li>Шиномонтаж</li><li>Хранение шин</li></ul></div></section>
+
+<section id="photos"><div class="w"><p class="k">Фото</p><h2>Как у нас</h2><div class="gal"><img src="https://i2.photo.2gis.com/photo-gallery/010ca1e2-d87c-47ed-9746-0aaba12f13f0_1920x.jpg" alt="Фото Dinamo" loading="lazy"><img src="https://i6.photo.2gis.com/photo-gallery/4e886613-4a88-4819-be7b-0ef2438892cc_1920x.jpg" alt="Фото Dinamo" loading="lazy"><img src="https://i2.photo.2gis.com/photo-gallery/a9548717-c413-4429-aec0-240726495ad0_1920x.jpg" alt="Фото Dinamo" loading="lazy"><img src="https://i8.photo.2gis.com/photo-gallery/34861574-77fd-44f4-bc1f-4e3b3bf7b18b_1920x.jpg" alt="Фото Dinamo" loading="lazy"><img src="https://i3.photo.2gis.com/photo-gallery/24fcb70b-7c39-421d-b9cc-e7d4e105e604_1920x.jpg" alt="Фото Dinamo" loading="lazy"><img src="https://i2.photo.2gis.com/photo-gallery/3d601c1d-0a16-4522-a22e-b2769d41de40_1920x.jpg" alt="Фото Dinamo" loading="lazy"><img src="https://i0.photo.2gis.com/photo-gallery/a3b865f7-1c69-4d68-b9c9-9f9c0febaa5d_1920x.jpg" alt="Фото Dinamo" loading="lazy"><img src="https://i2.photo.2gis.com/photo-gallery/9617f131-ddb2-4878-bcdd-2cffed337cd1_1920x.jpg" alt="Фото Dinamo" loading="lazy"></div><p class="note"><a href="https://2gis.kz/almaty/firm/70000001036070089/tab/photos" target="_blank" rel="noopener">Все фото в 2ГИС</a></p></div></section>
+<section id="reviews"><div class="w"><p class="k">Отзывы</p><h2>4.7 из 5 — что пишут клиенты</h2><div class="rv"><article><div class="st" aria-label="5 из 5">★★★★★</div><p>Не первый раз обращаюсь, первый раз приехал на шиномантаж переобули быстро и качественно, второй раз уже вызвал выездной шиномантаж. Приехали оценили ремонт резины и быстро всё сделали.<br>Спасибо большое за вашу работу.</p><p class="who"><b>Монтано Сайфунский</b> · 28 ноября 2026, изменён · 2ГИС</p><p class="rep">Ответ компании: Всегда рады помочь</p></article><article><div class="st" aria-label="5 из 5">★★★★★</div><p>10.01.2026г., приехал сделать огромный боковой порез. Никто не брался. Все шиномонтажки отправляли на Динамо. Действительно, сделали просто шикарно. Даже полетевший датчик давления бесплатно поменяли. Запаску перекинули, идеальная балансировка. Все колёса подкачали я даже не просил. Крайне рекомендую 🤝 …</p><p class="who"><b>Рустам</b> · 10 января 2026 · 2ГИС</p><p class="rep">Ответ компании: Всегда рады помочь!!</p></article><article><div class="st" aria-label="5 из 5">★★★★★</div><p>2-3 специалиста шустро делают шиномонтаж, почти как на Формуле-1 пит-стоп. Помогут выгрузить и погрузить резину обратно в машину. Есть сезонное хранение шин. Все четко без лишних слов.</p><p class="who"><b>Ayatbek Mustafa</b> · 4 апреля 2026 · 2ГИС</p></article></div><p class="note"><a href="https://2gis.kz/almaty/firm/70000001036070089/tab/reviews" target="_blank" rel="noopener">Все отзывы в 2ГИС</a></p></div></section>
+<section id="contacts"><div class="w"><p class="k">Контакты</p><h2>Как нас найти</h2><div class="cg"><dl>
+<dt>Адрес</dt><dd>Алматы, улица Наурызбай батыра, 93/79а</dd>
+<dt>Телефон</dt><dd><a href="tel:+77074222807">+7 707 422-28-07</a></dd>
+
+
+<dt>Часы работы</dt><dd class="hr"><div><span>Ежедневно</span><span>круглосуточно</span></div></dd>
+</dl><div class="acts" style="align-content:start"><a class="btn" href="https://2gis.kz/almaty/directions/points/%7C76.935834%2C43.247783%3B70000001036070089" target="_blank" rel="noopener">Построить маршрут</a><a class="btn o" href="https://2gis.kz/almaty/firm/70000001036070089" target="_blank" rel="noopener">Открыть в 2ГИС</a></div></div></div></section>
+</main>
+<footer><div class="w">Dinamo · Алматы, улица Наурызбай батыра, 93/79а<br>Демо-концепт сайта. Контакты, цены, фото и отзывы взяты из открытой карточки компании в 2ГИС.</div></footer>
+<div class="mb"><a class="btn o" href="tel:+77074222807">Позвонить</a></div>
+</body></html>
